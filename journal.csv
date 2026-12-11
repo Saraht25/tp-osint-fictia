@@ -1,0 +1,26 @@
+n°;date et heure;source;requête ou fichier consulté;résultat (résumé);capture ou extrait;confiance source (A-F);confiance info (1-6)
+1;11/12 10h00;Kit;lettre-de-mission.txt;Commanditaire Fictia SAS, DSI Sarah Benali. Périmètre et interdits relevés;;A;1
+2;11/12 10h05;RDAP;rdap-fictia.example.json;Titulaire Fictia SAS, France Courbevoie, créé le 2019-03-12, expire le 2027-03-12, registraire Registraire Fictif SARL, DNS ns1.hebergeurx.example et ns2.hebergeurx.example;;A;2
+3;11/12 10h08;RDAP;rdap-fictia-group.example.json;Titulaire Fictia Group SRL, Belgique Liège. HORS PÉRIMÈTRE, autre entité;;A;2
+4;11/12 10h10;Site web;mentions-legales.html;Confirme que fictia-group n'est pas la cible;« Fictia SAS n'a aucun lien avec Fictia Group (Belgique). »;A;1
+5;11/12 10h20;Certificats CT;sources/ct/certificats-fictia.json (commande Python);13 noms trouvés. 10 dans le périmètre. *.fictia.example non compté. fictia-group.example et www.fictia-group.example hors périmètre;;B;2
+6;11/12 10h30;DNS passif;sources/dns/dns-passif.csv;11 noms dans le périmètre. intranet en adresse privée 10.30.0.12 et absent des certificats. shop en CNAME vers fictia-shop.paas-hebergeurx.example. jenkins-old en 198.51.100.77 plus vu depuis 2025-03-14;;B;2
+7;11/12 10h34;Base de bannières;sources/bannieres/LISEZMOI.txt;Consultation d'une base type Shodan, passive. Scan soi-même interdit;;B;2
+8;11/12 10h38;Base de bannières;sources/bannieres/base-bannieres.json (commande Python);staging 8080 Jenkins 2.346.3 et 5432 PostgreSQL 13, grafana 3000 Grafana 8.3.0, vpn Fortinet SSL VPN, api uvicorn Swagger /docs, www et nexusops nginx 1.24.0. 198.51.100.77 = boulangerie d'un autre fournisseur, IP réattribuée écartée. 198.51.100.200 (CNAME shop) répond 404 aucune application déployée;vu le 2026-12-08;B;2
+9;11/12 10h42;Offres d'emploi;sources/emploi/offres.json;Stack Windows Server 2019, AD, M365, Entra ID, Fortinet, Veeam, Grafana, Prometheus, Jenkins vers GitLab CI, Python 3.11, FastAPI, PostgreSQL 13, Kubernetes 1.24. Recette accessible à distance. Comptes au format prenom.nom;3 offres;B;2
+10;11/12 10h46;Réseaux sociaux;sources/reseaux/publications.json;Admin réseau annonce FortiOS 7.0.12 sur le VPN (2026-11-25). Dev annonce le staging et le dépôt fictia-nexusops-scripts. Plaquette 2026 en ligne. Fictia Group Belgique hors périmètre;;C;2
+11;11/12 10h50;Site web cible;sources/site/index.html;Espace client nexusops, VPN collaborateurs vpn, doc API api/docs, contact@fictia.example;;A;1
+12;11/12 10h54;Site web cible;sources/site/equipe.html;5 rôles exposés (DSI, admin systèmes et réseaux, dev NexusOps, communication, RH). Adresse julie.petit@fictia.example donc format prenom.nom. Photo de la salle technique;;A;1
+13;11/12 10h58;Site web cible;sources/site/recrutement.html;Adresse recrutement@fictia.example;;A;1
+14;11/12 11h02;DNS TXT;sources/dns/enregistrements-txt.txt;SPF include outlook avec ~all (échec doux). DMARC p=none (aucune action). MS= confirme Microsoft 365. Usurpation d'e-mail possible;capture du 10/12/2026;B;2
+15;11/12 11h06;Métadonnées;python outils/meta.py sources/site/docs/plaquette-fictia-2026.pdf;Auteur mdurand, Microsoft Word 2016, chemin \\FS-PARIS01\Marketing\Plaquettes\plaquette-2026-v3.docx, créé le 14/09/2026;;A;2
+16;11/12 11h10;Métadonnées;python outils/meta.py sources/site/photos/salle-technique.jpg;Fictiphone FP-12 Pro, FP-OS 14.2, auteur T. Lefort, prise le 2026-11-18 à 17h42, GPS 48.89180 N 2.23860 E (zone La Défense Courbevoie);;A;2
+17;11/12 11h14;Image;Lecture visuelle de salle-technique.jpg;Tableau blanc, migration 12/2026, VLAN 10 serveurs, VLAN 30 admin, Wi-Fi invités Fictia-Guest, Jenkins vers GitLab CI en janvier, sauvegardes Veeam;;A;2
+18;11/12 11h18;Site web cible;Texte de plaquette-fictia-2026.pdf;Rien de sensible dans le contenu (offre, contact@);;A;1
+19;11/12 11h22;Site web cible;sources/site/robots.txt;Pistes /admin-old/ et /backup/, NON vérifiées (ce serait actif);;A;3
+20;11/12 11h26;Site web cible;sources/site/sitemap.xml;4 pages publiques, rien de nouveau;;A;1
+21;11/12 11h30;Archives du Web;sources/archives/www.fictia.example-2024-03-15.html;En 2024, jenkins-old et shop annoncés publiquement, mention d'un espace administration. Pistes NON vérifiées;capture du 15/03/2024;B;3
+22;11/12 11h34;Dépôt de code public;git log --oneline (fictia-nexusops-scripts);3 commits de Hugo Martin, adresse hugo.martin@fictia.example (2e source du format prenom.nom). c72aa18 ajout configuration recette, c866e00 retrait du .env;;B;2
+23;11/12 11h38;Dépôt de code public;git show --stat HEAD~1;c72aa18 du 03/11/2026 ajoute .env (4 lignes), supprimé 8 min plus tard par c866e00 mais toujours dans l'historique;;B;1
+24;11/12 11h42;Dépôt de code public;git show c72aa18 (noms des variables du .env seulement);DÉCOUVERTE SENSIBLE. Deux secrets, type 1 identifiant et mot de passe de base de données, type 2 URL de webhook de messagerie avec jeton. Commit c72aa18, fichier .env. AUCUNE VALEUR RECOPIÉE. DB_HOST = staging-nexusops.fictia.example. Enseignant à prévenir;noms de variables seulement;B;1
+25;11/12 11h46;Dépôt de code public;README.md et deploy.sh;deploy.sh charge .env et déploie la recette staging-nexusops par docker compose;;B;1
